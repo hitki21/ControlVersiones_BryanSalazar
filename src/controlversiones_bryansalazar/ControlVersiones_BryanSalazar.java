@@ -15,7 +15,8 @@ public class ControlVersiones_BryanSalazar {
             System.out.println("==================================");
             System.out.println("1. Mostrar mensaje de bienvenida");
             System.out.println("2. Calcular promedio de 3 notas");
-            System.out.println("3. Salir");
+System.out.println("3. Salir");
+System.out.println("4. Acerca del proyecto");
             System.out.print("Elige una opcion: ");
             opcion = entrada.nextInt();
 
@@ -31,6 +32,11 @@ public class ControlVersiones_BryanSalazar {
                     break;
                 default:
                     System.out.println("Opcion no valida.");
+                    case 4:
+    System.out.println("Proyecto final de Control de Versiones usando Git y GitHub.");
+    System.out.println("Repositorio en GitHub: hitki21 / ControlVersiones_BryanSalazar");
+    break;
+
             }
 
             System.out.println();
