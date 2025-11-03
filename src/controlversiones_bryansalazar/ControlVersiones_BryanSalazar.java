@@ -15,8 +15,8 @@ public class ControlVersiones_BryanSalazar {
             System.out.println("==================================");
             System.out.println("1. Mostrar mensaje de bienvenida");
             System.out.println("2. Calcular promedio de 3 notas");
-System.out.println("3. Salir");
-System.out.println("4. Acerca del proyecto");
+            System.out.println("3. Salir");
+            System.out.println("4. Acerca del proyecto");
             System.out.print("Elige una opcion: ");
             opcion = entrada.nextInt();
 
@@ -30,13 +30,13 @@ System.out.println("4. Acerca del proyecto");
                 case 3:
                     System.out.println("Saliendo del programa...");
                     break;
+                case 4:
+                    System.out.println("Proyecto final de Control de Versiones usando Git y GitHub.");
+                    System.out.println("Repositorio en GitHub: hitki21 / ControlVersiones_BryanSalazar");
+                    break;
                 default:
                     System.out.println("Opcion no valida.");
-                    case 4:
-    System.out.println("Proyecto final de Control de Versiones usando Git y GitHub.");
-    System.out.println("Repositorio en GitHub: hitki21 / ControlVersiones_BryanSalazar");
-    break;
-
+                    break;
             }
 
             System.out.println();
@@ -47,12 +47,9 @@ System.out.println("4. Acerca del proyecto");
     }
 
     private static void calcularPromedio(Scanner entrada) {
-        System.out.print("Ingresa la primera nota: ");
-        double n1 = entrada.nextDouble();
-        System.out.print("Ingresa la segunda nota: ");
-        double n2 = entrada.nextDouble();
-        System.out.print("Ingresa la tercera nota: ");
-        double n3 = entrada.nextDouble();
+        double n1 = leerNotaValida(entrada, "primera");
+        double n2 = leerNotaValida(entrada, "segunda");
+        double n3 = leerNotaValida(entrada, "tercera");
 
         double promedio = (n1 + n2 + n3) / 3.0;
         System.out.println("El promedio es: " + promedio);
@@ -62,5 +59,17 @@ System.out.println("4. Acerca del proyecto");
         } else {
             System.out.println("Estado: Reprobado");
         }
+    }
+
+    private static double leerNotaValida(Scanner entrada, String nombreNota) {
+        double nota;
+        do {
+            System.out.print("Ingresa la " + nombreNota + " nota (0 - 100): ");
+            nota = entrada.nextDouble();
+            if (nota < 0 || nota > 100) {
+                System.out.println("Nota invalida, debe estar entre 0 y 100.");
+            }
+        } while (nota < 0 || nota > 100);
+        return nota;
     }
 }
